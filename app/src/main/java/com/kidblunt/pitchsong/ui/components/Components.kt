@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.NavigateNext
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,17 +26,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Fill
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -155,9 +153,9 @@ fun GhostButton(
 
 /// Draws the brand glyph: two rounded bars + a play triangle (same shape as the app icon).
 private fun DrawScope.drawBrandGlyph(brush: Brush) {
-    val s = size.minDimension / 32f
-    val x0 = (size.width - 32f * s) / 2f
-    val y0 = (size.height - 32f * s) / 2f
+    val s = this.size.minDimension / 32f
+    val x0 = (this.size.width - 32f * s) / 2f
+    val y0 = (this.size.height - 32f * s) / 2f
 
     fun roundedBar(left: Float, top: Float, width: Float, height: Float) {
         drawRoundRect(
@@ -190,13 +188,13 @@ fun BrandMark(size: Dp = 36.dp, modifier: Modifier = Modifier) {
         modifier
             .size(size)
             .drawBehind {
-                // glow
+                val radius = this.size.maxDimension * 0.9f
                 drawCircle(
                     brush = Brush.radialGradient(
                         listOf(Orange.copy(alpha = 0.55f), Color.Transparent),
-                        radius = size.maxDimension * 0.9f,
+                        radius = radius,
                     ),
-                    radius = size.maxDimension * 0.9f,
+                    radius = radius,
                 )
             }
             .clip(RoundedCornerShape(corner))
@@ -246,12 +244,13 @@ fun MenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier
             .size(44.dp)
             .drawBehind {
+                val radius = this.size.maxDimension * 1.1f
                 drawCircle(
                     brush = Brush.radialGradient(
                         listOf(Magenta.copy(alpha = 0.4f), Color.Transparent),
-                        radius = size.maxDimension * 1.1f,
+                        radius = radius,
                     ),
-                    radius = size.maxDimension * 1.1f,
+                    radius = radius,
                 )
             }
             .clip(CircleShape)
@@ -402,7 +401,7 @@ fun InfoRow(
         }
         if (showsChevron) {
             Icon(
-                androidx.compose.material.icons.Icons.AutoMirrored.Filled.NavigateNext,
+                Icons.AutoMirrored.Rounded.NavigateNext,
                 contentDescription = null,
                 tint = colors.faint,
                 modifier = Modifier.size(22.dp),
