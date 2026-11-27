@@ -4,6 +4,7 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,22 +15,24 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,44 +97,65 @@ private val onboardingCards = listOf(
     ),
 )
 
-/// Four swipeable cards shown only the first time the app is opened.
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-@androidx.compose.foundation.ExperimentalFoundationApi
-fun OnboardingScreen(vm: AppViewModel) {
+fun OnboardingScreen(
+    vm: AppViewModel,
+    onFinished: () -> Unit = {},
+) {
     val colors = LocalThemeColors.current
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { onboardingCards.size })
-    var isWorking by remember { mutableStateOf(false) }
+    var hasAutoPrompted by remember { mutableStateOf(false) }
+
+    fun completeOnboarding(enableReminders: Boolean, permissionGranted: Boolean) {
+        vm.finishOnboarding(enableReminders = enableReminders, permissionGranted = permissionGranted)
+        onFinished()
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         vm.onPermissionResult(granted)
-        isWorking = false
-        vm.finishOnboarding(enableReminders = granted, permissionGranted = granted)
+        completeOnboarding(enableReminders = granted, permissionGranted = granted)
     }
 
-    fun requestRemindersThenFinish() {
+    fun triggerPermissionPrompt() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            isWorking = true
             permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             vm.refreshNotificationStatus()
-            vm.finishOnboarding(enableReminders = true, permissionGranted = true)
+            completeOnboarding(enableReminders = true, permissionGranted = true)
+        }
+    }
+
+    val isLast = pagerState.currentPage == onboardingCards.lastIndex
+
+    LaunchedEffect(isLast) {
+        if (isLast && !hasAutoPrompted) {
+            hasAutoPrompted = true
+            triggerPermissionPrompt()
         }
     }
 
     AuroraBackground {
-        Column(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp),
+        ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                val isLast = pagerState.currentPage == onboardingCards.lastIndex
                 TextButton(
                     onClick = { scope.launch { pagerState.animateScrollToPage(onboardingCards.lastIndex) } },
                     enabled = !isLast,
                 ) {
                     Text(
                         "Skip",
-                        fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
+                        fontFamily = Nunito,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
                         color = colors.muted.copy(alpha = if (isLast) 0f else 1f),
                     )
                 }
@@ -144,9 +168,10 @@ fun OnboardingScreen(vm: AppViewModel) {
                 OnboardingPage(onboardingCards[page])
             }
 
-            // Dots
             Row(
-                Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -155,23 +180,24 @@ fun OnboardingScreen(vm: AppViewModel) {
                     Box(
                         Modifier
                             .padding(horizontal = 4.dp)
-                            .size(width = if (selected) 26.dp else 8.dp, height = 8.dp)
+                            .size(width = if (selected) 22.dp else 7.dp, height = 7.dp)
                             .clip(RoundedCornerShape(4.dp))
                             .background(if (selected) CtaGradient else Brush.linearGradient(listOf(Line2, Line2))),
                     )
                 }
             }
 
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val isLast = pagerState.currentPage == onboardingCards.lastIndex
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (isLast) {
                     PrimaryButton(
                         text = "Turn on notifications",
-                        onClick = { requestRemindersThenFinish() },
+                        onClick = { triggerPermissionPrompt() },
                         icon = Icons.Filled.NotificationsActive,
-                        enabled = !isWorking,
                     )
-                    GhostButton(text = "Not now", onClick = { vm.finishOnboarding(false, false) })
+                    GhostButton(
+                        text = "Continue without notifications",
+                        onClick = { completeOnboarding(enableReminders = false, permissionGranted = false) },
+                    )
                 } else {
                     PrimaryButton(
                         text = "Next",
@@ -179,7 +205,7 @@ fun OnboardingScreen(vm: AppViewModel) {
                     )
                 }
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(14.dp))
         }
     }
 }
@@ -190,56 +216,57 @@ private fun OnboardingPage(card: OnboardingCardData) {
     Column(
         Modifier
             .fillMaxSize()
-            .padding(horizontal = 4.dp, vertical = 8.dp)
-            .card(padding = 14.dp, highlighted = true),
+            .padding(horizontal = 2.dp, vertical = 4.dp)
+            .card(padding = 16.dp, highlighted = true),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        // Glowing icon stack
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.height(240.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(164.dp)) {
             Box(
                 Modifier
-                    .size(240.dp)
+                    .size(164.dp)
                     .background(
                         Brush.radialGradient(
-                            listOf(card.tint.copy(alpha = 0.55f), Color.Transparent),
+                            listOf(card.tint.copy(alpha = 0.45f), Color.Transparent),
                         ),
                     ),
             )
             Box(
                 Modifier
-                    .size(150.dp)
+                    .size(108.dp)
                     .clip(CircleShape)
                     .border(1.5.dp, card.tint.copy(alpha = 0.45f), CircleShape),
             )
             Box(
                 Modifier
-                    .size(118.dp)
-                    .clip(RoundedCornerShape(34.dp))
+                    .size(84.dp)
+                    .clip(RoundedCornerShape(24.dp))
                     .background(colors.surface2),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(card.icon, contentDescription = null, tint = card.tint, modifier = Modifier.size(52.dp))
+                Icon(card.icon, contentDescription = null, tint = card.tint, modifier = Modifier.size(38.dp))
             }
         }
 
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(14.dp))
 
         Text(
             card.title,
-            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 28.sp),
+            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 23.sp),
             color = colors.text,
             textAlign = TextAlign.Center,
         )
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
 
         Text(
             card.text,
-            fontFamily = Nunito, fontSize = 16.sp,
+            fontFamily = Nunito,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
             color = colors.muted,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 22.dp),
+            modifier = Modifier.padding(horizontal = 12.dp),
         )
     }
 }
