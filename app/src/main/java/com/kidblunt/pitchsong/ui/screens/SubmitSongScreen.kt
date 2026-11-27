@@ -10,6 +10,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -41,7 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -77,6 +78,7 @@ import com.kidblunt.pitchsong.ui.theme.SuccessText
 
 private enum class Step { SONG, PACKAGE, REVIEW, DONE }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SubmitSongScreen(
     vm: AppViewModel,
@@ -213,7 +215,7 @@ fun SubmitSongScreen(
                     PromoCategory.entries.forEach { c ->
                         val on = category == c
                         val chipFill = if (on) CtaGradient
-                            else Brush.linearGradient(listOf(colors.surface.copy(alpha = 0.6f), colors.surface.copy(alpha = 0.6f)))
+                        else Brush.linearGradient(listOf(colors.surface.copy(alpha = 0.6f), colors.surface.copy(alpha = 0.6f)))
                         Box(
                             Modifier
                                 .clip(CircleShape)
@@ -616,6 +618,7 @@ private fun FormField(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun GenreChips(selected: String, onSelect: (String) -> Unit) {
     val colors = LocalThemeColors.current
@@ -626,7 +629,7 @@ private fun GenreChips(selected: String, onSelect: (String) -> Unit) {
         Genres.all.forEach { item ->
             val on = item == selected
             val chipFill = if (on) CtaGradient
-                else Brush.linearGradient(listOf(colors.surface.copy(alpha = 0.6f), colors.surface.copy(alpha = 0.6f)))
+            else Brush.linearGradient(listOf(colors.surface.copy(alpha = 0.6f), colors.surface.copy(alpha = 0.6f)))
             Box(
                 Modifier
                     .clip(CircleShape)
@@ -658,7 +661,7 @@ private fun SummaryRow(title: String, value: String) {
         )
         Text(
             value,
-            fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 14.5.sp,
+            fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
             color = colors.text,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
