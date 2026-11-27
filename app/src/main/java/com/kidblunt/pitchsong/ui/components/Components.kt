@@ -183,6 +183,7 @@ private fun DrawScope.drawBrandGlyph(brush: Brush) {
 @Composable
 fun BrandMark(size: Dp = 36.dp, modifier: Modifier = Modifier) {
     val colors = LocalThemeColors.current
+    val surfaceColor = colors.surface2
     val corner = size * 0.25f
     Box(
         modifier
@@ -198,7 +199,7 @@ fun BrandMark(size: Dp = 36.dp, modifier: Modifier = Modifier) {
                 )
             }
             .clip(RoundedCornerShape(corner))
-            .background(colors.surface2)
+            .background(surfaceColor)
             .border(1.dp, Line2, RoundedCornerShape(corner))
             .drawBehind { drawBrandGlyph(CtaGradient) },
     )
@@ -240,6 +241,8 @@ fun BrandHeader(
 @Composable
 fun MenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalThemeColors.current
+    val surfaceColor = colors.surface2.copy(alpha = 0.85f)
+    val textColor = colors.text
     Box(
         modifier = modifier
             .size(44.dp)
@@ -254,7 +257,7 @@ fun MenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
             .clip(CircleShape)
-            .background(colors.surface2.copy(alpha = 0.85f))
+            .background(surfaceColor)
             .border(1.dp, Line2, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -266,7 +269,7 @@ fun MenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
                         .width(16.dp)
                         .height(2.dp)
                         .clip(CircleShape)
-                        .background(colors.text),
+                        .background(textColor),
                 )
             }
         }
