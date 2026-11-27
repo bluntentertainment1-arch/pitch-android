@@ -63,29 +63,33 @@ fun Modifier.card(
     shape: RoundedCornerShape = RoundedCornerShape(18.dp),
 ): Modifier {
     val colors = LocalThemeColors.current
+    val baseSurface = colors.surface
+    val cardBrush = Brush.linearGradient(
+        colors = listOf(
+            if (highlighted) Magenta.copy(alpha = 0.10f) else baseSurface,
+            baseSurface.copy(alpha = 0.75f),
+        ),
+    )
+    val highlightBrush = Brush.linearGradient(
+        listOf(
+            Magenta.copy(alpha = 0.9f),
+            Violet.copy(alpha = 0.6f),
+            Color(0xFF3FD0FF).copy(alpha = 0.7f),
+        ),
+    )
+    val borderModifier = if (highlighted) {
+        Modifier.border(
+            width = 1.4.dp,
+            brush = highlightBrush,
+            shape = shape,
+        )
+    } else {
+        Modifier.border(width = 1.dp, color = Line, shape = shape)
+    }
     return this
         .clip(shape)
-        .background(
-            Brush.linearGradient(
-                colors = listOf(
-                    if (highlighted) Magenta.copy(alpha = 0.10f) else colors.surface,
-                    colors.surface.copy(alpha = 0.75f),
-                ),
-            )
-        )
-        .then(
-            if (highlighted) {
-                Modifier.border(
-                    width = 1.4.dp,
-                    brush = Brush.linearGradient(
-                        listOf(Magenta.copy(alpha = 0.9f), Violet.copy(alpha = 0.6f), Color(0xFF3FD0FF).copy(alpha = 0.7f)),
-                    ),
-                    shape = shape,
-                )
-            } else {
-                Modifier.border(width = 1.dp, color = Line, shape = shape)
-            }
-        )
+        .background(cardBrush)
+        .then(borderModifier)
         .padding(padding)
 }
 
@@ -99,13 +103,15 @@ fun PrimaryButton(
     icon: ImageVector? = null,
     enabled: Boolean = true,
 ) {
+    val targetAlpha = if (enabled) 1f else 0.5f
+    val buttonBrush = CtaGradient
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
             .clip(RoundedCornerShape(13.dp))
-            .graphicsLayer { alpha = if (enabled) 1f else 0.5f }
-            .background(CtaGradient)
+            .graphicsLayer { alpha = targetAlpha }
+            .background(buttonBrush)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -128,11 +134,12 @@ fun GhostButton(
     contentColor: Color = LocalThemeColors.current.text,
 ) {
     val colors = LocalThemeColors.current
+    val containerColor = colors.surface2.copy(alpha = 0.6f)
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().height(48.dp),
         shape = RoundedCornerShape(13.dp),
-        color = colors.surface2.copy(alpha = 0.6f),
+        color = containerColor,
         contentColor = contentColor,
         border = androidx.compose.foundation.BorderStroke(1.dp, Line2),
     ) {
@@ -184,6 +191,7 @@ private fun DrawScope.drawBrandGlyph(brush: Brush) {
 fun BrandMark(size: Dp = 36.dp, modifier: Modifier = Modifier) {
     val colors = LocalThemeColors.current
     val surfaceColor = colors.surface2
+    val glyphBrush = CtaGradient
     val corner = size * 0.25f
     Box(
         modifier
@@ -201,15 +209,16 @@ fun BrandMark(size: Dp = 36.dp, modifier: Modifier = Modifier) {
             .clip(RoundedCornerShape(corner))
             .background(surfaceColor)
             .border(1.dp, Line2, RoundedCornerShape(corner))
-            .drawBehind { drawBrandGlyph(CtaGradient) },
+            .drawBehind { drawBrandGlyph(glyphBrush) },
     )
 }
 
 /// "PITCHSONG" wordmark: PITCH in text color, SONG in orange.
 @Composable
 fun BrandWordmark(style: TextStyle = MaterialTheme.typography.titleLarge) {
+    val wordmarkColor = LocalThemeColors.current.text
     Row {
-        Text("PITCH", style = style, color = LocalThemeColors.current.text, fontFamily = Nunito)
+        Text("PITCH", style = style, color = wordmarkColor, fontFamily = Nunito)
         Text("SONG", style = style, color = Orange, fontFamily = Nunito)
     }
 }
@@ -221,6 +230,7 @@ fun BrandHeader(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalThemeColors.current
+    val mutedColor = colors.muted
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         BrandMark(size = 38.dp)
         Spacer(Modifier.width(10.dp))
@@ -229,7 +239,7 @@ fun BrandHeader(
             Text(
                 "by Blunt Entertainment",
                 fontFamily = Nunito, fontWeight = FontWeight.Medium, fontSize = 11.sp,
-                color = colors.muted,
+                color = mutedColor,
             )
         }
         Spacer(Modifier.weight(1f))
@@ -280,10 +290,11 @@ fun MenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 fun Kicker(text: String) {
+    val kickerColor = LocalThemeColors.current.magentaText
     Text(
         text.uppercase(),
         style = AppType.kicker,
-        color = LocalThemeColors.current.magentaText,
+        color = kickerColor,
         fontFamily = Nunito,
     )
 }
@@ -313,6 +324,8 @@ fun ScreenHeader(
     onMenuClick: (() -> Unit)? = null,
 ) {
     val colors = LocalThemeColors.current
+    val titleColor = colors.text
+    val subtitleColor = colors.muted
     Row(Modifier.fillMaxWidth()) {
         Column(Modifier.weight(1f)) {
             Kicker(kicker)
@@ -320,7 +333,7 @@ fun ScreenHeader(
             Text(
                 title,
                 style = AppType.screenTitle,
-                color = colors.text,
+                color = titleColor,
                 fontFamily = Nunito,
             )
             if (subtitle != null) {
@@ -328,7 +341,7 @@ fun ScreenHeader(
                 Text(
                     subtitle,
                     fontFamily = Nunito, fontSize = 14.sp,
-                    color = colors.muted,
+                    color = subtitleColor,
                 )
             }
         }
@@ -341,11 +354,12 @@ fun ScreenHeader(
 /// Small section label above a group of cards ("PROMOTIONS", "PITCHSONG"...).
 @Composable
 fun GroupTitle(text: String, modifier: Modifier = Modifier) {
+    val faintColor = LocalThemeColors.current.faint
     Text(
         text.uppercase(),
         fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 11.5.sp,
         letterSpacing = 1.6.sp,
-        color = LocalThemeColors.current.faint,
+        color = faintColor,
         modifier = modifier.padding(start = 6.dp),
     )
 }
@@ -378,6 +392,9 @@ fun InfoRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalThemeColors.current
+    val titleColor = colors.text
+    val subtitleColor = colors.muted
+    val chevronColor = colors.faint
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -397,16 +414,16 @@ fun InfoRow(
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = colors.text)
+            Text(title, fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = titleColor)
             if (subtitle != null) {
-                Text(subtitle, fontFamily = Nunito, fontSize = 12.5.sp, color = colors.muted)
+                Text(subtitle, fontFamily = Nunito, fontSize = 12.5.sp, color = subtitleColor)
             }
         }
         if (showsChevron) {
             Icon(
                 Icons.AutoMirrored.Rounded.NavigateNext,
                 contentDescription = null,
-                tint = colors.faint,
+                tint = chevronColor,
                 modifier = Modifier.size(22.dp),
             )
         }
