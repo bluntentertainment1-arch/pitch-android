@@ -1,3 +1,7 @@
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/MainActivity.kt:175:13 This foundation API is experimental and is likely to change or be removed in the future.
+Explain with AI
+
+
 > Task :app:compileReleaseKotlin
 e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/MainActivity.kt:175:13 This foundation API is experimental and is likely to change or be removed in the future.
 e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/components/Components.kt:197:39 Unresolved reference 'maxDimension'.
