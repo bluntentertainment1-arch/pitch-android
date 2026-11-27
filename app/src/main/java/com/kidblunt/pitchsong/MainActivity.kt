@@ -21,9 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ListAlt
@@ -41,15 +39,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
-import com.kidblunt.pitchsong.data.PromoCategory
 import com.kidblunt.pitchsong.services.ReminderManager
 import com.kidblunt.pitchsong.services.ReviewManager
 import com.kidblunt.pitchsong.ui.screens.HomeScreen
@@ -112,7 +107,6 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun RootScreen(vm: AppViewModel) {
-    val colors = LocalThemeColors.current
     val context = LocalContext.current
     var showSplash by remember { mutableStateOf(true) }
 
@@ -167,7 +161,7 @@ fun RootScreen(vm: AppViewModel) {
         }
 
         // First launch only: onboarding sits above the tabs.
-        androidx.compose.animation.AnimatedVisibility(
+        AnimatedVisibility(
             visible = !vm.prefs.hasOnboarded && !showSplash,
             enter = fadeIn(tween(350)),
             exit = fadeOut(tween(350)),
