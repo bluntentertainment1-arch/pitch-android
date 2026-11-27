@@ -11,21 +11,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Message
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kidblunt.pitchsong.AppViewModel
 import com.kidblunt.pitchsong.data.AppConfig
-import com.kidblunt.pitchsong.data.Contact
 import com.kidblunt.pitchsong.data.PromoCategory
 import com.kidblunt.pitchsong.services.ReviewManager
 import com.kidblunt.pitchsong.ui.components.BrandMark
@@ -67,7 +64,6 @@ private sealed interface MenuDestination {
     data class Document(val doc: SettingsDocument) : MenuDestination
 }
 
-/// The full-screen Menu opened by the hamburger button, with its own navigation stack.
 @Composable
 fun MenuOverlay(vm: AppViewModel) {
     var destination by remember { mutableStateOf<MenuDestination>(MenuDestination.Menu) }
@@ -111,9 +107,10 @@ private fun MenuRoot(
         Column(
             Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
                 .padding(horizontal = 16.dp),
         ) {
-            // Inline navigation bar: "Menu" centered, "Close" on the right in magenta.
             Box(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                 Text(
                     "Menu",
@@ -123,7 +120,7 @@ private fun MenuRoot(
                 )
                 Text(
                     "Close",
-                    fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
+                    fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
                     color = colors.magentaText,
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
@@ -136,26 +133,24 @@ private fun MenuRoot(
                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                // Brand block
                 Column(
-                    Modifier.fillMaxWidth().padding(top = 8.dp),
+                    Modifier.fillMaxWidth().padding(top = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    BrandMark(size = 64.dp)
+                    BrandMark(size = 56.dp)
                     BrandWordmark(
-                        TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 22.sp, letterSpacing = 1.5.sp),
+                        TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 20.sp, letterSpacing = 1.4.sp),
                     )
                     Text(
                         "by Blunt Entertainment",
-                        fontFamily = Nunito, fontSize = 12.5.sp,
+                        fontFamily = Nunito, fontSize = 12.sp,
                         color = colors.muted,
                     )
                 }
 
-                // Promotions
                 GroupTitle("Promotions")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
                     Row(Modifier.clickable { vm.openCategory(PromoCategory.SPOTIFY) }) {
@@ -180,7 +175,6 @@ private fun MenuRoot(
                     }
                 }
 
-                // Pitchsong
                 GroupTitle("Pitchsong")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
                     Row(Modifier.clickable { onNavigate(MenuDestination.Settings) }) {
@@ -201,9 +195,12 @@ private fun MenuRoot(
                     Row(Modifier.clickable { onNavigate(MenuDestination.Document(SettingsDocument.PRIVACY)) }) {
                         InfoRow(Icons.Filled.PrivacyTip, AmberText, "Privacy policy")
                     }
+                    CardDivider()
+                    Row(Modifier.clickable { onNavigate(MenuDestination.Document(SettingsDocument.TERMS)) }) {
+                        InfoRow(Icons.AutoMirrored.Filled.Article, Violet2Text, "Terms of use")
+                    }
                 }
 
-                // Support Pitchsong
                 GroupTitle("Support Pitchsong")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
                     Row(Modifier.clickable { ReviewManager.rateApp(context) }) {
@@ -220,7 +217,7 @@ private fun MenuRoot(
                         )
                     }
                 }
-                Spacer(Modifier.height(28.dp))
+                Spacer(Modifier.height(24.dp))
             }
         }
     }
