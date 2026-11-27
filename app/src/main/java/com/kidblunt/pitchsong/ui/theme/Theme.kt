@@ -87,10 +87,13 @@ fun PitchsongTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val currentDensity = LocalDensity.current
+    // Gentle scale factor for narrow or high-DPI screens so cards match iPhone proportions.
+    val widthScale = (configuration.screenWidthDp / 410f).coerceIn(0.84f, 1.05f)
     val adaptiveDensity = Density(
-        density = currentDensity.density,
-        fontScale = currentDensity.fontScale.coerceAtMost(1.15f),
+        density = currentDensity.density * widthScale,
+        fontScale = currentDensity.fontScale.coerceAtMost(1.1f),
     )
 
     val colors = if (darkTheme) {
