@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,9 +23,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material3.CircularProgressIndicator
@@ -43,7 +42,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
@@ -58,18 +56,17 @@ import com.kidblunt.pitchsong.ui.components.PrimaryButton
 import com.kidblunt.pitchsong.ui.components.ScreenHeader
 import com.kidblunt.pitchsong.ui.components.card
 import com.kidblunt.pitchsong.ui.theme.AmberText
-import com.kidblunt.pitchsong.ui.theme.Line
 import com.kidblunt.pitchsong.ui.theme.LocalThemeColors
 import com.kidblunt.pitchsong.ui.theme.MagentaText
 import com.kidblunt.pitchsong.ui.theme.Nunito
 
-private data class Step(val icon: ImageVector, val title: String, val text: String)
+private data class HowItWorksStep(val icon: ImageVector, val title: String, val text: String)
 
 private val steps = listOf(
-    Step(Icons.Filled.MusicNote, "Submit your song", "Add your song link, genre and the package you like."),
-    Step(Icons.Filled.Apps, "Pick a package", "Spotify, TikTok, Instagram, blogs or a full combo."),
-    Step(Icons.AutoMirrored.Filled.Message, "Confirm on WhatsApp", "Our team sends the price and payment details. Nothing is charged in the app."),
-    Step(Icons.Filled.MusicNote, "We run your campaign", "We pitch your song to playlist curators, creators and blogs. They decide what to feature."),
+    HowItWorksStep(Icons.Filled.MusicNote, "Submit your song", "Add your song link, genre and the package you like."),
+    HowItWorksStep(Icons.Filled.Apps, "Pick a package", "Spotify, TikTok, Instagram, blogs or a full combo."),
+    HowItWorksStep(Icons.AutoMirrored.Filled.Message, "Confirm on WhatsApp", "Our team sends the price and payment details. Nothing is charged in the app."),
+    HowItWorksStep(Icons.Filled.MusicNote, "We run your campaign", "We pitch your song to playlist curators, creators and blogs. They decide what to feature."),
 )
 
 private data class Reason(val icon: ImageVector, val title: String, val text: String)
