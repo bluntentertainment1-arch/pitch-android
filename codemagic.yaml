@@ -9,7 +9,7 @@ workflows:
       vars:
         APP_NAME: "Pitchsong"
         PACKAGE_NAME: "com.kidblunt.pitchsong"
-        PROJECT_ROOT: "Pitchsong-android"
+        PROJECT_ROOT: "."
     scripts:
       - name: Make Gradle wrapper executable
         script: |
@@ -21,7 +21,6 @@ workflows:
           ./gradlew assembleRelease \
             -PversionCode=${BUILD_NUMBER:-1}
     artifacts:
-      - Pitchsong-android/app/build/outputs/**/*.apk
       - app/build/outputs/**/*.apk
       - "**/build/outputs/**/*.apk"
     publishing:
@@ -42,7 +41,7 @@ workflows:
       vars:
         APP_NAME: "Pitchsong"
         PACKAGE_NAME: "com.kidblunt.pitchsong"
-        PROJECT_ROOT: "Pitchsong-android"
+        PROJECT_ROOT: "."
     scripts:
       - name: Make Gradle wrapper executable
         script: |
@@ -54,7 +53,6 @@ workflows:
           ./gradlew bundleRelease \
             -PversionCode=${BUILD_NUMBER:-1}
     artifacts:
-      - Pitchsong-android/app/build/outputs/**/*.aab
       - app/build/outputs/**/*.aab
       - "**/build/outputs/**/*.aab"
     publishing:
