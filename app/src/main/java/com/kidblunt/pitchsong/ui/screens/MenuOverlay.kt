@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,6 +102,11 @@ private fun MenuRoot(
     val context = LocalContext.current
     val colors = LocalThemeColors.current
 
+    fun openCategoryAndClose(category: PromoCategory) {
+        vm.openCategory(category)
+        vm.showMenu = false
+    }
+
     AuroraBackground {
         Column(
             Modifier
@@ -140,7 +144,7 @@ private fun MenuRoot(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    BrandMark(size = 56.dp)
+                    BrandMark(size = 54.dp)
                     BrandWordmark(
                         TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 20.sp, letterSpacing = 1.4.sp),
                     )
@@ -153,69 +157,90 @@ private fun MenuRoot(
 
                 GroupTitle("Promotions")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
-                    Row(Modifier.clickable { vm.openCategory(PromoCategory.SPOTIFY) }) {
-                        InfoRow(
-                            PromoCategory.SPOTIFY.icon, Color(0xFF1DB954),
-                            "Spotify promotions", "Playlist pitching",
-                        )
-                    }
+                    InfoRow(
+                        icon = PromoCategory.SPOTIFY.icon,
+                        color = Color(0xFF1DB954),
+                        title = "Spotify promotions",
+                        subtitle = "Playlist pitching",
+                        onClick = { openCategoryAndClose(PromoCategory.SPOTIFY) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { vm.openCategory(PromoCategory.TIKTOK) }) {
-                        InfoRow(
-                            PromoCategory.TIKTOK.icon, MagentaText,
-                            "TikTok promotions", "Creators using your sound",
-                        )
-                    }
+                    InfoRow(
+                        icon = PromoCategory.TIKTOK.icon,
+                        color = MagentaText,
+                        title = "TikTok promotions",
+                        subtitle = "Creators using your sound",
+                        onClick = { openCategoryAndClose(PromoCategory.TIKTOK) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { vm.openCategory(PromoCategory.BLOG) }) {
-                        InfoRow(
-                            PromoCategory.BLOG.icon, Blue,
-                            "Blog promotions", "Music blogs and websites",
-                        )
-                    }
+                    InfoRow(
+                        icon = PromoCategory.BLOG.icon,
+                        color = Blue,
+                        title = "Blog promotions",
+                        subtitle = "Music blogs and websites",
+                        onClick = { openCategoryAndClose(PromoCategory.BLOG) },
+                    )
                 }
 
                 GroupTitle("Pitchsong")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
-                    Row(Modifier.clickable { onNavigate(MenuDestination.Settings) }) {
-                        InfoRow(Icons.Filled.Settings, Violet2Text, "Settings", "Appearance and reminders")
-                    }
+                    InfoRow(
+                        icon = Icons.Filled.Settings,
+                        color = Violet2Text,
+                        title = "Settings",
+                        subtitle = "Appearance and reminders",
+                        onClick = { onNavigate(MenuDestination.Settings) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { onNavigate(MenuDestination.Contact) }) {
-                        InfoRow(
-                            Icons.AutoMirrored.Filled.Message, Color(0xFF25D366),
-                            "Contact us", "WhatsApp, email, Instagram",
-                        )
-                    }
+                    InfoRow(
+                        icon = Icons.AutoMirrored.Filled.Message,
+                        color = Color(0xFF25D366),
+                        title = "Contact us",
+                        subtitle = "WhatsApp, email, Instagram",
+                        onClick = { onNavigate(MenuDestination.Contact) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { onNavigate(MenuDestination.Document(SettingsDocument.ABOUT)) }) {
-                        InfoRow(Icons.Filled.People, CyanText, "About us")
-                    }
+                    InfoRow(
+                        icon = Icons.Filled.People,
+                        color = CyanText,
+                        title = "About us",
+                        onClick = { onNavigate(MenuDestination.Document(SettingsDocument.ABOUT)) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { onNavigate(MenuDestination.Document(SettingsDocument.PRIVACY)) }) {
-                        InfoRow(Icons.Filled.PrivacyTip, AmberText, "Privacy policy")
-                    }
+                    InfoRow(
+                        icon = Icons.Filled.PrivacyTip,
+                        color = AmberText,
+                        title = "Privacy policy",
+                        onClick = { onNavigate(MenuDestination.Document(SettingsDocument.PRIVACY)) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { onNavigate(MenuDestination.Document(SettingsDocument.TERMS)) }) {
-                        InfoRow(Icons.AutoMirrored.Filled.Article, Violet2Text, "Terms of use")
-                    }
+                    InfoRow(
+                        icon = Icons.AutoMirrored.Filled.Article,
+                        color = Violet2Text,
+                        title = "Terms of use",
+                        onClick = { onNavigate(MenuDestination.Document(SettingsDocument.TERMS)) },
+                    )
                 }
 
                 GroupTitle("Support Pitchsong")
                 Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
-                    Row(Modifier.clickable { ReviewManager.rateApp(context) }) {
-                        InfoRow(
-                            Icons.Filled.Star, AmberText, "Rate app",
-                            subtitle = "Enjoying Pitchsong? Leave a rating", showsChevron = false,
-                        )
-                    }
+                    InfoRow(
+                        icon = Icons.Filled.Star,
+                        color = AmberText,
+                        title = "Rate app",
+                        subtitle = "Enjoying Pitchsong? Leave a rating",
+                        showsChevron = false,
+                        onClick = { ReviewManager.rateApp(context) },
+                    )
                     CardDivider()
-                    Row(Modifier.clickable { shareApp(context) }) {
-                        InfoRow(
-                            Icons.Filled.Share, CyanText, "Share app",
-                            subtitle = "Tell other artists about Pitchsong", showsChevron = false,
-                        )
-                    }
+                    InfoRow(
+                        icon = Icons.Filled.Share,
+                        color = CyanText,
+                        title = "Share app",
+                        subtitle = "Tell other artists about Pitchsong",
+                        showsChevron = false,
+                        onClick = { shareApp(context) },
+                    )
                 }
                 Spacer(Modifier.height(24.dp))
             }
