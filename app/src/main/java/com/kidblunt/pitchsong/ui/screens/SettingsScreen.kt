@@ -3,14 +3,11 @@ package com.kidblunt.pitchsong.ui.screens
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.provider.Settings as AndroidSettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,24 +16,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
-import androidx.compose.material.icons.automirrored.filled.MailOutline
-import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -48,17 +44,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kidblunt.pitchsong.AppViewModel
 import com.kidblunt.pitchsong.data.AppConfig
-import com.kidblunt.pitchsong.data.Contact
 import com.kidblunt.pitchsong.data.LegalContent
 import com.kidblunt.pitchsong.services.ReminderManager
 import com.kidblunt.pitchsong.services.ReviewManager
@@ -208,7 +203,7 @@ fun SettingsScreen(
                 }
                 CardDivider()
                 Row(Modifier.clickable { onOpenContact() }) {
-                    InfoRow(Icons.AutoMirrored.Filled.MailOutline, Color(0xFF25D366), "Contact us")
+                    InfoRow(Icons.Outlined.MailOutline, Color(0xFF25D366), "Contact us")
                 }
             }
 
@@ -263,7 +258,7 @@ fun SettingsScreen(
                     fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 14.sp,
                     color = colors.magentaText,
                     modifier = Modifier
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable {
                             showDeniedAlert = false
                             try {
@@ -283,7 +278,7 @@ fun SettingsScreen(
                     fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
                     color = colors.muted,
                     modifier = Modifier
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable { showDeniedAlert = false }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                 )
