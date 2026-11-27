@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "250987976404",
+    "project_id": "pitchsong-9907e",
+    "storage_bucket": "pitchsong-9907e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:250987976404:android:ddf493e96ec14b678b8d41",
+        "android_client_info": {
+          "package_name": "com.kidblunt.pitchsong"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDm4FZI4aAUAVh1lRwLlURwHlcT124QhyI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
