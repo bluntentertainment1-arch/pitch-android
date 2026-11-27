@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -83,7 +84,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // Ask for the in-app review once, 3 days or more after install.
         lifecycleScope.launch {
             delay(4_000)
             if (viewModel.prefs.hasOnboarded && viewModel.prefs.isRatePromptDue()) {
@@ -98,7 +98,6 @@ class MainActivity : ComponentActivity() {
         handleOpenSubmit(intent)
     }
 
-    /// Tapping the Friday reminder opens the app on the Submit tab.
     private fun handleOpenSubmit(intent: Intent?) {
         if (intent?.getBooleanExtra(ReminderManager.EXTRA_OPEN_SUBMIT, false) == true) {
             viewModel.tab = AppTab.SUBMIT
@@ -112,12 +111,12 @@ class MainActivity : ComponentActivity() {
 fun RootScreen(vm: AppViewModel) {
     val context = LocalContext.current
     var showSplash by remember { mutableStateOf(true) }
+    var hasOnboardedState by remember { mutableStateOf(vm.prefs.hasOnboarded) }
 
-    // Splash sits on top and fades away after ~2.4s, like the iOS launch flow.
     LaunchedEffect(Unit) {
         delay(2_400)
         showSplash = false
-        if (vm.prefs.isRatePromptDue() && vm.prefs.hasOnboarded) {
+        if (vm.prefs.isRatePromptDue() && hasOnboardedState) {
             vm.prefs.markRatePromptDone()
             (context as? android.app.Activity)?.let { ReviewManager.requestInAppReview(it) }
         }
@@ -125,7 +124,11 @@ fun RootScreen(vm: AppViewModel) {
 
     Box(Modifier.fillMaxSize()) {
         AuroraBackground {
-            Column(Modifier.fillMaxSize()) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding(),
+            ) {
                 Box(Modifier.weight(1f)) {
                     when (vm.tab) {
                         AppTab.HOME -> HomeScreen(
@@ -157,19 +160,21 @@ fun RootScreen(vm: AppViewModel) {
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                         .padding(horizontal = 16.dp)
-                        .padding(bottom = 14.dp)
+                        .padding(bottom = 10.dp)
                         .navigationBarsPadding(),
                 )
             }
         }
 
-        // First launch only: onboarding sits above the tabs.
         AnimatedVisibility(
-            visible = !vm.prefs.hasOnboarded && !showSplash,
+            visible = !hasOnboardedState && !showSplash,
             enter = fadeIn(tween(350)),
             exit = fadeOut(tween(350)),
         ) {
-            OnboardingScreen(vm = vm)
+            OnboardingScreen(
+                vm = vm,
+                onFinished = { hasOnboardedState = true },
+            )
         }
 
         AnimatedVisibility(
@@ -188,7 +193,6 @@ fun RootScreen(vm: AppViewModel) {
         }
     }
 
-    // Android back button closes the menu before leaving the app.
     BackHandler(enabled = vm.showMenu) {
         vm.showMenu = false
     }
@@ -200,7 +204,6 @@ private data class TabItem(
     val icon: ImageVector,
 )
 
-/// Floating pill bottom bar with the four main tabs, matching the iOS tab bar style.
 @Composable
 private fun BottomBar(
     current: AppTab,
@@ -217,15 +220,15 @@ private fun BottomBar(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(26.dp),
         color = SurfaceDark.copy(alpha = 0.92f),
         border = androidx.compose.foundation.BorderStroke(1.dp, Line2),
-        shadowElevation = 12.dp,
+        shadowElevation = 10.dp,
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly,
         ) {
             for (item in items) {
@@ -233,21 +236,22 @@ private fun BottomBar(
                 val contentColor = if (selected) Magenta else colors.muted
                 Surface(
                     onClick = { onSelect(item.tab) },
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = if (selected) Magenta.copy(alpha = 0.15f) else androidx.compose.ui.graphics.Color.Transparent,
-                    modifier = Modifier.width(86.dp),
+                    modifier = Modifier.weight(1f),
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(vertical = 6.dp),
+                        modifier = Modifier.padding(vertical = 5.dp),
                     ) {
-                        Icon(item.icon, contentDescription = item.label, tint = contentColor, modifier = Modifier.size(24.dp))
+                        Icon(item.icon, contentDescription = item.label, tint = contentColor, modifier = Modifier.size(21.dp))
                         Spacer(Modifier.height(2.dp))
                         Text(
                             item.label,
                             fontFamily = Nunito,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 11.sp,
+                            fontSize = 10.5.sp,
+                            maxLines = 1,
                             color = contentColor,
                         )
                     }
@@ -255,4 +259,4 @@ private fun BottomBar(
             }
         }
     }
-} 
+}
