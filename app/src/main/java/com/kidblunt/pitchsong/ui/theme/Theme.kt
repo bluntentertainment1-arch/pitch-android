@@ -9,8 +9,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 
-/// Theme colors that adapt to light / dark mode, exposed the same way as the iOS Theme enum.
 class ThemeColors(
     val bg: Color,
     val bg2: Color,
@@ -36,7 +37,6 @@ val LocalThemeColors = staticCompositionLocalOf {
     )
 }
 
-/// Convenience accessors for the adaptive text colors (same names as the iOS Theme enum).
 val MagentaText: Color
     @Composable get() = LocalThemeColors.current.magentaText
 val AmberText: Color
@@ -50,11 +50,9 @@ val Violet2Text: Color
 val Danger: Color
     @Composable get() = LocalThemeColors.current.danger
 
-/// CTA gradient: magenta -> orange -> amber.
 val CtaGradient: Brush
     @Composable get() = Brush.horizontalGradient(listOf(Magenta, Orange, Amber))
 
-/// Cool gradient: magenta -> violet -> cyan.
 val CoolGradient: Brush
     @Composable get() = Brush.horizontalGradient(listOf(Magenta, Violet, Cyan))
 
@@ -89,6 +87,12 @@ fun PitchsongTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
+    val currentDensity = LocalDensity.current
+    val adaptiveDensity = Density(
+        density = currentDensity.density,
+        fontScale = currentDensity.fontScale.coerceAtMost(1.15f),
+    )
+
     val colors = if (darkTheme) {
         ThemeColors(
             bg = BgDark, bg2 = Bg2Dark, surface = SurfaceDark, surface2 = Surface2Dark,
@@ -105,7 +109,10 @@ fun PitchsongTheme(
         )
     }
 
-    CompositionLocalProvider(LocalThemeColors provides colors) {
+    CompositionLocalProvider(
+        LocalDensity provides adaptiveDensity,
+        LocalThemeColors provides colors,
+    ) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkScheme else LightScheme,
             content = content,
