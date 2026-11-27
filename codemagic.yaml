@@ -1,6 +1,6 @@
 workflows:
   pitchsong-signed-apk:
-    name: Pitchsong Signed APK
+    name: Pitchsong - Signed APK
     max_build_duration: 60
     instance_type: linux_x2
     environment:
@@ -11,11 +11,11 @@ workflows:
         PACKAGE_NAME: "com.kidblunt.pitchsong"
         PROJECT_ROOT: "Pitchsong-android"
     scripts:
-      - name: Prepare Gradle wrapper
+      - name: Make Gradle wrapper executable
         script: |
           cd "$CM_BUILD_DIR/$PROJECT_ROOT"
           chmod +x gradlew
-      - name: Build Pitchsong signed APK
+      - name: Build signed APK
         script: |
           cd "$CM_BUILD_DIR/$PROJECT_ROOT"
           ./gradlew assembleRelease \
@@ -24,6 +24,39 @@ workflows:
       - Pitchsong-android/app/build/outputs/**/*.apk
       - app/build/outputs/**/*.apk
       - "**/build/outputs/**/*.apk"
+    publishing:
+      email:
+        recipients:
+          - georgeowenagho@gmail.com
+        notify:
+          success: true
+          failure: true
+
+  pitchsong-signed-aab:
+    name: Pitchsong - Signed AAB
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      android_signing:
+        - key
+      vars:
+        APP_NAME: "Pitchsong"
+        PACKAGE_NAME: "com.kidblunt.pitchsong"
+        PROJECT_ROOT: "Pitchsong-android"
+    scripts:
+      - name: Make Gradle wrapper executable
+        script: |
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          chmod +x gradlew
+      - name: Build signed AAB
+        script: |
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          ./gradlew bundleRelease \
+            -PversionCode=${BUILD_NUMBER:-1}
+    artifacts:
+      - Pitchsong-android/app/build/outputs/**/*.aab
+      - app/build/outputs/**/*.aab
+      - "**/build/outputs/**/*.aab"
     publishing:
       email:
         recipients:
