@@ -16,10 +16,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MailOutline
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -95,7 +95,7 @@ fun ContactUsScreen(onClose: () -> Unit) {
                         openUrl("mailto:${Contact.EMAIL}?subject=${Uri.encode("Pitchsong support")}")
                     }
                 ) {
-                    InfoRow(Icons.AutoMirrored.Filled.MailOutline, com.kidblunt.pitchsong.ui.theme.CyanText, "Email", Contact.EMAIL)
+                    InfoRow(Icons.Outlined.MailOutline, com.kidblunt.pitchsong.ui.theme.CyanText, "Email", Contact.EMAIL)
                 }
                 CardDivider()
                 Row(Modifier.clickable { openUrl(Contact.INSTAGRAM_URL) }) {
