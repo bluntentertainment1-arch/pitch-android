@@ -98,9 +98,3 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         prefs.hasOnboarded = true
     }
 }
-```[span_1](start_span)[span_1](end_span)
-
-### Caller Update Needed in `SettingsScreen.kt`
-In `SettingsScreen.kt`, update the dark mode switch callback from `onChecked = { vm.setDarkMode(it) }` to `onChecked = { vm.updateDarkMode(it) }` so it calls the renamed method[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
-
-Push both changes to GitHub and start your Codemagic build.
