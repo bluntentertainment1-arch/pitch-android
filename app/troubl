@@ -1,0 +1,129 @@
+> Task :app:compileReleaseKotlin
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/MainActivity.kt:175:13 This foundation API is experimental and is likely to change or be removed in the future.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/components/Components.kt:197:39 Unresolved reference 'maxDimension'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/components/Components.kt:199:35 Unresolved reference 'maxDimension'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/components/Components.kt:205:42 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/components/Components.kt:405:75 Unresolved reference 'NavigateNext'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/ContactUsScreen.kt:19:60 Unresolved reference 'MailOutline'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/ContactUsScreen.kt:98:55 Unresolved reference 'MailOutline'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/HomeScreen.kt:66:20 Redeclaration:
+enum class Step : Enum<Step>
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SettingsScreen.kt:27:60 Unresolved reference 'MailOutline'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SettingsScreen.kt:186:41 Unresolved reference 'BarChart'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SettingsScreen.kt:211:55 Unresolved reference 'MailOutline'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:17 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:17 Not enough information to infer type argument for 'T'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:17 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:17 Not enough information to infer type argument for 'T'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:26 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:28 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:28 Not enough information to infer type argument for 'T'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:43 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:43 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:88:48 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:109:21 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:109:21 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:109:26 Unresolved reference 'DONE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:62 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:62 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:67 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:80 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:80 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:115:85 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:133:21 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:133:21 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:133:26 Unresolved reference 'DONE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:146:13 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:146:13 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:146:18 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:197:36 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:197:36 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:197:41 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:205:13 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:205:13 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:205:18 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:290:94 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:290:94 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:290:99 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:297:44 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:297:44 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:297:49 Unresolved reference 'REVIEW'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:307:13 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:307:13 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:307:18 Unresolved reference 'REVIEW'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:414:98 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:414:98 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:414:103 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:444:44 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:444:44 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:444:49 Unresolved reference 'DONE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:450:81 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:450:81 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:450:86 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:454:13 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:454:13 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:454:18 Unresolved reference 'DONE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:463:34 Unresolved reference 'size'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:496:40 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:496:40 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:496:45 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:534:27 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:17 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:24 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:24 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:24 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'T' was expected.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:24 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:29 Unresolved reference 'SONG'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:34 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:45 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:45 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:45 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'T' was expected.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:50 Unresolved reference 'PACKAGE'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:58 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:72 Cannot access 'data class Step : Any': it is private in file.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:72 Classifier 'data class Step : Any' does not have a companion object, so it cannot be used as an expression.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:72 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'T' was expected.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:77 Unresolved reference 'REVIEW'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:536:84 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:538:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:538:15 Not enough information to infer type argument for 'T'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:538:25 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:538:25 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun BooleanArray.component1(): Boolean
+fun ByteArray.component1(): Byte
+fun CharArray.component1(): Char
+fun DoubleArray.component1(): Double
+fun FloatArray.component1(): Float
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun ShortArray.component1(): Short
+fun <T> List<T>.component1(): T
+fun <K, V> Map.Entry<K, V>.component1(): K
+fun UByteArray.component1(): UByte
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UShortArray.component1(): UShort.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:538:25 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun BooleanArray.component2(): Boolean
+fun ByteArray.component2(): Byte
+fun CharArray.component2(): Char
+fun DoubleArray.component2(): Double
+fun FloatArray.component2(): Float
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun ShortArray.component2(): Short
+fun <T> List<T>.component2(): T
+fun <K, V> Map.Entry<K, V>.component2(): V
+fun UByteArray.component2(): UByte
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UShortArray.component2(): UShort.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:546:35 Unresolved reference 'ordinal'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:546:51 Unresolved reference 'ordinal'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:556:27 Unresolved reference 'ordinal'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:556:42 Unresolved reference 'ordinal'.
+e: file:///C:/Users/empir/Downloads/Pitchsong-android/app/src/main/java/com/kidblunt/pitchsong/ui/screens/SubmitSongScreen.kt:622:5 The API of this layout is experimental and is likely to change in the future.
+
+> Task :app:compileReleaseKotlin FAILED
