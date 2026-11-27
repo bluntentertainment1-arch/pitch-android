@@ -150,7 +150,7 @@ fun SettingsScreen(
                     title = "Dark mode",
                     subtitle = if (vm.isDarkMode) "Dark theme is on" else "Light theme is on",
                     checked = vm.isDarkMode,
-                    onChecked = { vm.setDarkMode(it) },
+                    onChecked = { vm.updateDarkMode(it) },
                 )
             }
 
