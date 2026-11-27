@@ -389,6 +389,7 @@ fun InfoRow(
     title: String,
     subtitle: String? = null,
     showsChevron: Boolean = true,
+    onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalThemeColors.current
@@ -399,24 +400,26 @@ fun InfoRow(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .clickable(enabled = false) {}
-            .padding(12.dp),
+            .then(
+                if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
+            )
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             Modifier
-                .size(38.dp)
+                .size(36.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(color.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(19.dp))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = titleColor)
+            Text(title, fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 14.5.sp, color = titleColor)
             if (subtitle != null) {
-                Text(subtitle, fontFamily = Nunito, fontSize = 12.5.sp, color = subtitleColor)
+                Text(subtitle, fontFamily = Nunito, fontSize = 12.sp, color = subtitleColor)
             }
         }
         if (showsChevron) {
@@ -424,7 +427,7 @@ fun InfoRow(
                 Icons.AutoMirrored.Rounded.NavigateNext,
                 contentDescription = null,
                 tint = chevronColor,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
     }
