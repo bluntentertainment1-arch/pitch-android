@@ -43,6 +43,21 @@ workflows:
         PACKAGE_NAME: "com.kidblunt.pitchsong"
         PROJECT_ROOT: "."
     scripts:
+      - name: Install Android 36 SDK
+        script: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Make Gradle wrapper executable
+        script: |
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          chmod +x gradlew
+      - name: Build signed AAB
+        script: |
+          cd "$CM_BUILD_DIR/$PROJECT_ROOT"
+          ./gradlew bundleRelease \
+            -PversionCode=${BUILD_NUMBER:-1}
+
+    scripts:
       - name: Make Gradle wrapper executable
         script: |
           cd "$CM_BUILD_DIR/$PROJECT_ROOT"
