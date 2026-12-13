@@ -7,8 +7,11 @@ import android.os.Build
 import android.provider.Settings as AndroidSettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,9 +24,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PrivacyTip
@@ -54,6 +59,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kidblunt.pitchsong.AppViewModel
 import com.kidblunt.pitchsong.data.AppConfig
+import com.kidblunt.pitchsong.data.Contact
+import com.kidblunt.pitchsong.data.ThemeMode
 import com.kidblunt.pitchsong.data.LegalContent
 import com.kidblunt.pitchsong.services.ReminderManager
 import com.kidblunt.pitchsong.services.ReviewManager
@@ -144,13 +151,33 @@ fun SettingsScreen(
             // Appearance
             GroupTitle("Appearance")
             Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
-                SettingToggleRow(
+                InfoRow(
                     icon = Icons.Filled.DarkMode,
                     color = Violet2Text,
-                    title = "Dark mode",
-                    subtitle = if (vm.isDarkMode) "Dark theme is on" else "Light theme is on",
-                    checked = vm.isDarkMode,
-                    onChecked = { vm.updateDarkMode(it) },
+                    title = "Theme",
+                    subtitle = when (vm.themeMode) {
+                        ThemeMode.SYSTEM -> "Matches your phone's light or dark setting"
+                        ThemeMode.LIGHT -> "Light theme is on"
+                        ThemeMode.DARK -> "Dark theme is on"
+                    },
+                    showsChevron = false,
+                )
+                ThemeModePicker(
+                    selected = vm.themeMode,
+                    onSelect = { vm.updateThemeMode(it) },
+                )
+            }
+
+            // General
+            GroupTitle("General")
+            Column(Modifier.fillMaxWidth().card(padding = 4.dp)) {
+                SettingToggleRow(
+                    icon = Icons.AutoMirrored.Filled.ExitToApp,
+                    color = CyanText,
+                    title = "Confirm before exiting",
+                    subtitle = "Ask first when you press Back on the Home screen",
+                    checked = vm.confirmExit,
+                    onChecked = { vm.updateConfirmExit(it) },
                 )
             }
 
@@ -223,6 +250,13 @@ fun SettingsScreen(
                         subtitle = "Tell other artists about Pitchsong", showsChevron = false,
                     )
                 }
+                CardDivider()
+                Row(Modifier.clickable { sendFeedback(context) }) {
+                    InfoRow(
+                        Icons.Filled.Feedback, Color(0xFF25D366), "Send feedback",
+                        subtitle = "Tell us what to improve", showsChevron = false,
+                    )
+                }
             }
 
             val version = try {
@@ -287,6 +321,18 @@ fun SettingsScreen(
     }
 }
 
+private fun sendFeedback(context: android.content.Context) {
+    try {
+        val mail = Intent(Intent.ACTION_SENDTO).apply {
+            data = android.net.Uri.parse("mailto:")
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(Contact.EMAIL))
+            putExtra(Intent.EXTRA_SUBJECT, "Pitchsong feedback")
+        }
+        context.startActivity(mail)
+    } catch (_: ActivityNotFoundException) {
+    }
+}
+
 private fun shareApp(context: android.content.Context) {
     try {
         val send = Intent(Intent.ACTION_SEND).apply {
@@ -296,6 +342,48 @@ private fun shareApp(context: android.content.Context) {
         }
         context.startActivity(Intent.createChooser(send, null))
     } catch (_: ActivityNotFoundException) {
+    }
+}
+
+/// Three-way choice: System / Light / Dark.
+@Composable
+private fun ThemeModePicker(
+    selected: ThemeMode,
+    onSelect: (ThemeMode) -> Unit,
+) {
+    val colors = LocalThemeColors.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (mode in ThemeMode.entries) {
+            val isSelected = mode == selected
+            val shape = RoundedCornerShape(12.dp)
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(shape)
+                    .background(if (isSelected) Magenta.copy(alpha = 0.16f) else colors.surface2)
+                    .border(
+                        1.dp,
+                        if (isSelected) Magenta else Color.Transparent,
+                        shape,
+                    )
+                    .clickable { onSelect(mode) }
+                    .padding(vertical = 10.dp),
+            ) {
+                Text(
+                    mode.label,
+                    fontFamily = Nunito,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    color = if (isSelected) colors.magentaText else colors.muted,
+                )
+            }
+        }
     }
 }
 

@@ -2,7 +2,9 @@ package com.kidblunt.pitchsong.ui.screens
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -67,30 +70,61 @@ private sealed interface MenuDestination {
 fun MenuOverlay(vm: AppViewModel) {
     var destination by remember { mutableStateOf<MenuDestination>(MenuDestination.Menu) }
 
-    when (val dest = destination) {
-        MenuDestination.Menu -> MenuRoot(
-            vm = vm,
-            onNavigate = { destination = it },
-        )
+    // Back from Settings, Contact or a document returns to the menu instead of closing it.
+    BackHandler(enabled = destination != MenuDestination.Menu) {
+        destination = MenuDestination.Menu
+    }
 
-        MenuDestination.Settings -> SettingsScreen(
-            vm = vm,
-            onClose = { destination = MenuDestination.Menu },
-            onOpenDocument = { destination = MenuDestination.Document(it) },
-            onOpenContact = { destination = MenuDestination.Contact },
-        )
+    // The menu sits on top of the app, so it must block taps from reaching the screen below.
+    Box(
+        Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) { detectTapGestures { } },
+    ) {
+        when (val dest = destination) {
+            MenuDestination.Menu -> MenuRoot(
+                vm = vm,
+                onNavigate = { destination = it },
+            )
 
-        MenuDestination.Contact -> ContactUsScreen(
-            onClose = { destination = MenuDestination.Menu },
-        )
+            MenuDestination.Settings -> SolidPage {
+                SettingsScreen(
+                    vm = vm,
+                    onClose = { destination = MenuDestination.Menu },
+                    onOpenDocument = { destination = MenuDestination.Document(it) },
+                    onOpenContact = { destination = MenuDestination.Contact },
+                )
+            }
 
-        is MenuDestination.Document -> LegalOverlay(
-            title = dest.doc.title,
-            updated = if (dest.doc.updated) com.kidblunt.pitchsong.data.LegalContent.updated else null,
-            sections = dest.doc.sections,
-            showsBrand = dest.doc == SettingsDocument.ABOUT,
-            onClose = { destination = MenuDestination.Menu },
-        )
+            MenuDestination.Contact -> SolidPage {
+                ContactUsScreen(
+                    onClose = { destination = MenuDestination.Menu },
+                )
+            }
+
+            is MenuDestination.Document -> LegalOverlay(
+                title = dest.doc.title,
+                updated = if (dest.doc.updated) com.kidblunt.pitchsong.data.LegalContent.updated else null,
+                sections = dest.doc.sections,
+                showsBrand = dest.doc == SettingsDocument.ABOUT,
+                onClose = { destination = MenuDestination.Menu },
+            )
+        }
+    }
+}
+
+/// Full-screen page with the app background, so nothing from the screen below shows through.
+@Composable
+private fun SolidPage(content: @Composable () -> Unit) {
+    AuroraBackground {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
+            content()
+        }
     }
 }
 
