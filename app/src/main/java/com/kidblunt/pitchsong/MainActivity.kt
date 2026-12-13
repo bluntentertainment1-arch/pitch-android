@@ -1,8 +1,10 @@
 package com.kidblunt.pitchsong
 
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,10 +34,13 @@ import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
+import com.kidblunt.pitchsong.data.ThemeMode
 import com.kidblunt.pitchsong.services.ReminderManager
 import com.kidblunt.pitchsong.services.ReviewManager
 import com.kidblunt.pitchsong.ui.screens.HomeScreen
@@ -79,7 +86,26 @@ class MainActivity : ComponentActivity() {
         handleOpenSubmit(intent)
 
         setContent {
-            PitchsongTheme(darkTheme = viewModel.isDarkMode) {
+            val darkTheme = when (viewModel.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+
+            // Keep the status bar and navigation bar icons readable on the chosen theme.
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT,
+                    ) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT,
+                    ) { darkTheme },
+                )
+                onDispose { }
+            }
+
+            PitchsongTheme(darkTheme = darkTheme) {
                 RootScreen(viewModel)
             }
         }
@@ -112,6 +138,7 @@ fun RootScreen(vm: AppViewModel) {
     val context = LocalContext.current
     var showSplash by remember { mutableStateOf(true) }
     var hasOnboardedState by remember { mutableStateOf(vm.prefs.hasOnboarded) }
+    var showExitDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         delay(2_400)
@@ -193,8 +220,47 @@ fun RootScreen(vm: AppViewModel) {
         }
     }
 
+    val appReady = hasOnboardedState && !showSplash
+
+    // Back closes the menu first.
     BackHandler(enabled = vm.showMenu) {
         vm.showMenu = false
+    }
+
+    // Back from any other tab returns to Home.
+    BackHandler(enabled = appReady && !vm.showMenu && vm.tab != AppTab.HOME) {
+        vm.tab = AppTab.HOME
+    }
+
+    // Back on Home asks before leaving (can be turned off in Settings).
+    BackHandler(enabled = appReady && !vm.showMenu && vm.tab == AppTab.HOME && vm.confirmExit) {
+        showExitDialog = true
+    }
+
+    if (showExitDialog) {
+        val colors = LocalThemeColors.current
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = {
+                Text("Exit Pitchsong?", fontFamily = Nunito, fontWeight = FontWeight.Bold)
+            },
+            text = {
+                Text("Do you want to close the app?", fontFamily = Nunito)
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showExitDialog = false
+                    (context as? android.app.Activity)?.finish()
+                }) {
+                    Text("Exit", fontFamily = Nunito, fontWeight = FontWeight.Bold, color = colors.magentaText)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitDialog = false }) {
+                    Text("Stay", fontFamily = Nunito, fontWeight = FontWeight.SemiBold, color = colors.muted)
+                }
+            },
+        )
     }
 }
 

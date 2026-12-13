@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import com.kidblunt.pitchsong.data.Prefs
+import com.kidblunt.pitchsong.data.ThemeMode
 import com.kidblunt.pitchsong.data.PromoCategory
 import com.kidblunt.pitchsong.data.PromoPackage
 import com.kidblunt.pitchsong.data.RequestStore
@@ -20,7 +21,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val prefs = Prefs(app)
     val requestStore = RequestStore(app)
 
-    var isDarkMode by mutableStateOf(prefs.isDarkMode)
+    var themeMode by mutableStateOf(prefs.themeMode)
+        private set
+
+    var confirmExit by mutableStateOf(prefs.confirmExit)
         private set
 
     var tab by mutableStateOf(AppTab.HOME)
@@ -41,9 +45,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         notificationsAuthorized = ReminderManager.areNotificationsEnabled(getApplication())
     }
 
-    fun updateDarkMode(on: Boolean) {
-        isDarkMode = on
-        prefs.isDarkMode = on
+    fun updateThemeMode(mode: ThemeMode) {
+        themeMode = mode
+        prefs.themeMode = mode
+    }
+
+    fun updateConfirmExit(on: Boolean) {
+        confirmExit = on
+        prefs.confirmExit = on
     }
 
     /// Called when the permission dialog finishes (granted or not).
