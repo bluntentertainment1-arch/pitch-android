@@ -11,6 +11,19 @@ object StorageKey {
     const val REMINDERS_ENABLED = "pitchsong.remindersEnabled"
     const val RATE_PROMPT_DONE = "pitchsong.ratePromptDone"
     const val ANALYTICS_ENABLED = "pitchsong.analyticsEnabled"
+    const val THEME_MODE = "pitchsong.themeMode"
+    const val CONFIRM_EXIT = "pitchsong.confirmExit"
+}
+
+/// How the app picks its colours: follow the phone, or force light / dark.
+enum class ThemeMode(val key: String, val label: String) {
+    SYSTEM("system", "System"),
+    LIGHT("light", "Light"),
+    DARK("dark", "Dark");
+
+    companion object {
+        fun fromKey(key: String?): ThemeMode? = entries.firstOrNull { it.key == key }
+    }
 }
 
 object AppConfig {
@@ -31,9 +44,19 @@ class Prefs(context: Context) {
     private val sp: SharedPreferences =
         context.getSharedPreferences("pitchsong.prefs", Context.MODE_PRIVATE)
 
-    var isDarkMode: Boolean
-        get() = sp.getBoolean(StorageKey.DARK_MODE, true)
-        set(value) = sp.edit().putBoolean(StorageKey.DARK_MODE, value).apply()
+    /// Saved theme choice. People who picked Light or Dark in an earlier version keep it;
+    /// new installs start in Dark (the Pitchsong look). They can switch to System in Settings.
+    var themeMode: ThemeMode
+        get() {
+            ThemeMode.fromKey(sp.getString(StorageKey.THEME_MODE, null))?.let { return it }
+            return if (sp.getBoolean(StorageKey.DARK_MODE, true)) ThemeMode.DARK else ThemeMode.LIGHT
+        }
+        set(value) = sp.edit().putString(StorageKey.THEME_MODE, value.key).apply()
+
+    /// Ask "Exit Pitchsong?" when Back is pressed on the Home screen.
+    var confirmExit: Boolean
+        get() = sp.getBoolean(StorageKey.CONFIRM_EXIT, true)
+        set(value) = sp.edit().putBoolean(StorageKey.CONFIRM_EXIT, value).apply()
 
     var hasOnboarded: Boolean
         get() = sp.getBoolean(StorageKey.HAS_ONBOARDED, false)
